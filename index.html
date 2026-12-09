@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121417">
+  <meta name="description" content="Track water, supplements, lifts and body weight.">
+  <title>Daily Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" data-action="day-prev" aria-label="Previous day">&#8249;</button>
+    <div class="topbar-title">
+      <div id="title-main">Today</div>
+      <div id="title-sub" class="muted small"></div>
+    </div>
+    <button class="icon-btn" data-action="day-next" aria-label="Next day">&#8250;</button>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <div id="rest-bar" class="rest-bar" hidden>
+    <span>Rest</span>
+    <strong id="rest-time">1:30</strong>
+    <button data-action="rest-add" data-sec="-15">&minus;15</button>
+    <button data-action="rest-add" data-sec="15">+15</button>
+    <button data-action="rest-skip">Skip</button>
+  </div>
+
+  <nav class="tabbar" aria-label="Sections">
+    <button data-tab="today" class="active"><span class="tab-ico">&#9675;</span>Today</button>
+    <button data-tab="lifts"><span class="tab-ico">&#9650;</span>Lifts</button>
+    <button data-tab="progress"><span class="tab-ico">&#8599;</span>Progress</button>
+    <button data-tab="settings"><span class="tab-ico">&#9881;</span>Settings</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
